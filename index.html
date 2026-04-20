@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoxBazar02 — Cox's Bazar Travel Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ocean:   #050f1a;
+  --deep:    #071828;
+  --navy:    #0a2235;
+  --teal:    #0a9396;
+  --aqua:    #48cae4;
+  --foam:    #90e0ef;
+  --sand:    #e9c46a;
+  --coral:   #f4a261;
+  --gold:    #d4a017;
+  --white:   #f0f8ff;
+  --muted:   rgba(144,224,239,0.45);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--ocean);color:var(--white);overflow-x:hidden;}
+
+/* ── WAVE BG ─────────────────────────────────────── */
+.wave-bg {
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.wave-bg svg { position:absolute;bottom:0;width:200%;animation:waveDrift 20s linear infinite; opacity:0.07;}
+.wave-bg svg:nth-child(2){animation-duration:15s;animation-direction:reverse;opacity:0.05;bottom:40px;}
+@keyframes waveDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── GRAIN TEXTURE ───────────────────────────────── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.35;
+}
+
+/* ── ALL CONTENT above wave+grain ────────────────── */
+nav,section,.hero,.packages,.gallery,.contact,footer{position:relative;z-index:2;}
+
+/* ── NAVBAR ──────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 4rem;height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.4s;
+}
+nav.scrolled{
+  background:rgba(5,15,26,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(72,202,228,0.1);
+}
+.nav-brand{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:900;
+  color:var(--white);text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-brand .brand-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--aqua);
+  box-shadow:0 0 12px var(--aqua);
+  animation:glow 2.5s ease-in-out infinite;
+}
+@keyframes glow{0%,100%{opacity:1;box-shadow:0 0 12px var(--aqua)}50%{opacity:0.5;box-shadow:0 0 4px var(--aqua)}}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center;}
+.nav-links a{color:rgba(240,248,255,0.6);text-decoration:none;font-size:0.87rem;font-weight:500;letter-spacing:0.5px;transition:color 0.2s;}
+.nav-links a:hover{color:var(--aqua);}
+.nav-book{
+  background:linear-gradient(135deg,var(--teal),var(--aqua));
+  color:var(--ocean);text-decoration:none;
+  padding:10px 24px;border-radius:6px;
+  font-size:0.85rem;font-weight:700;
+  transition:all 0.3s;letter-spacing:0.5px;
+}
+.nav-book:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(72,202,228,0.4);}
+
+/* ── HERO ────────────────────────────────────────── */
+/* ── HERO PHOTO SLIDESHOW ─────────────────────────── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:0 4rem;
+}
+.hero-slides{
+  position:absolute;inset:0;z-index:0;
+}
+.hero-slide{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  opacity:0;transition:opacity 1.5s ease;
+}
+.hero-slide.active{opacity:1;}
+.hero-slide-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right, rgba(5,15,26,0.88) 40%, rgba(5,15,26,0.3) 100%),
+             linear-gradient(to top, rgba(5,15,26,0.6) 0%, transparent 50%);
+}
+/* Slideshow dots */
+.hero-dots{
+  position:absolute;bottom:5.5rem;left:4rem;z-index:3;
+  display:flex;gap:8px;
+}
+.hero-dot{
+  width:28px;height:3px;border-radius:2px;
+  background:rgba(255,255,255,0.25);cursor:pointer;
+  transition:all 0.3s;
+}
+.hero-dot.active{background:var(--aqua);width:42px;}
+.hero-dot:hover{background:rgba(72,202,228,0.5);}
+
+.hero-bg{ display:none; }
+.hero-orb{
+  position:absolute;border-radius:50%;
+  filter:blur(100px);pointer-events:none;z-index:1;
+}
+.orb1{width:500px;height:500px;right:-100px;top:50%;background:rgba(10,147,150,0.12);}
+.orb2{width:300px;height:300px;right:200px;top:20%;background:rgba(72,202,228,0.07);}
+.orb3{width:200px;height:200px;left:10%;bottom:20%;background:rgba(212,160,23,0.05);}
+
+.hero-content{
+  max-width:640px;
+  animation:heroIn 1.2s cubic-bezier(0.22,1,0.36,1) both;
+  position:relative;z-index:3;
+}
+@keyframes heroIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(72,202,228,0.3);
+  background:rgba(72,202,228,0.06);
+  color:var(--aqua);padding:6px 16px;border-radius:4px;
+  font-size:0.72rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:2rem;animation:heroIn 1.2s 0.15s both;
+}
+.tag-line{width:24px;height:1px;background:var(--aqua);}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.2rem,6vw,5.8rem);
+  font-weight:900;line-height:1.0;
+  letter-spacing:-2px;
+  animation:heroIn 1.2s 0.25s both;
+}
+.hero h1 .line2{color:var(--aqua);}
+.hero h1 .line3{
+  -webkit-text-stroke:1.5px rgba(72,202,228,0.5);
+  color:transparent;
+}
+
+.hero-sub{
+  font-size:1.05rem;line-height:1.8;
+  color:rgba(240,248,255,0.68);
+  max-width:500px;margin:1.8rem 0 2.5rem;
+  animation:heroIn 1.2s 0.38s both;
+}
+
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:heroIn 1.2s 0.5s both;}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:14px 30px;border-radius:7px;
+  font-weight:600;font-size:0.92rem;text-decoration:none;
+  transition:all 0.3s;letter-spacing:0.3px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--teal) 0%,var(--aqua) 100%);
+  color:var(--ocean);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(10,147,150,0.45);}
+.btn-ghost{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  color:var(--white);
+  border:1.5px solid rgba(255,255,255,0.25);
+}
+.btn-ghost:hover{border-color:var(--aqua);color:var(--aqua);transform:translateY(-3px);}
+
+.hero-stats{
+  position:absolute;bottom:3rem;left:4rem;right:4rem;
+  display:flex;gap:3rem;z-index:3;
+  animation:heroIn 1.2s 0.7s both;
+}
+.stat-item{
+  border-left:2px solid rgba(72,202,228,0.4);padding-left:1.2rem;
+  background:rgba(5,15,26,0.3);backdrop-filter:blur(8px);
+  padding:0.7rem 1.2rem;border-radius:0 8px 8px 0;
+}
+.stat-val{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--aqua);}
+.stat-lbl{font-size:0.72rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+
+/* ── SCROLL INDICATOR ────────────────────────────── */
+.scroll-hint{
+  position:absolute;right:4rem;bottom:3.5rem;z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(240,248,255,0.3);font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,rgba(72,202,228,0.6),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(0.5);opacity:0.3}}
+
+/* ── SECTIONS ────────────────────────────────────── */
+.section{padding:7rem 4rem;max-width:1280px;margin:0 auto;}
+.sep{border-top:1px solid rgba(72,202,228,0.08);}
+
+.sec-eyebrow{
+  font-size:0.7rem;font-weight:600;letter-spacing:4px;
+  text-transform:uppercase;color:var(--teal);
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:1rem;
+}
+.sec-eyebrow::before{content:'';width:28px;height:1px;background:var(--teal);}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;
+  letter-spacing:-1px;line-height:1.1;margin-bottom:1rem;
+}
+.sec-title em{color:var(--aqua);font-style:normal;}
+.sec-sub{font-size:1rem;color:var(--muted);line-height:1.8;max-width:520px;margin-bottom:3.5rem;}
+
+/* ── PACKAGES ────────────────────────────────────── */
+#packages{background:rgba(7,24,40,0.6);}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+
+.pkg-card{
+  border-radius:14px;overflow:hidden;
+  background:rgba(10,34,53,0.7);
+  border:1px solid rgba(72,202,228,0.1);
+  transition:all 0.4s cubic-bezier(0.22,1,0.36,1);
+  position:relative;
+}
+.pkg-card:hover{
+  transform:translateY(-10px);
+  border-color:rgba(72,202,228,0.35);
+  box-shadow:0 30px 70px rgba(5,15,26,0.7), 0 0 0 1px rgba(72,202,228,0.1);
+}
+.pkg-img{
+  height:200px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.pkg-img img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;transition:transform 0.6s ease;
+}
+.pkg-card:hover .pkg-img img{transform:scale(1.08);}
+.pkg-img::after{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,rgba(5,15,26,0.1) 0%, rgba(5,15,26,0.75) 100%);
+}
+.pkg-badge{
+  position:absolute;top:14px;left:14px;z-index:2;
+  padding:4px 12px;border-radius:20px;
+  font-size:0.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+}
+.badge-hot{background:rgba(244,162,97,0.25);border:1px solid rgba(244,162,97,0.5);color:var(--coral);}
+.badge-new{background:rgba(10,147,150,0.25);border:1px solid rgba(10,147,150,0.5);color:var(--teal);}
+.badge-popular{background:rgba(212,160,23,0.25);border:1px solid rgba(212,160,23,0.5);color:var(--gold);}
+
+.pkg-body{padding:1.6rem;}
+.pkg-dest{font-size:0.65rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+.pkg-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:0.5rem;}
+.pkg-desc{font-size:0.85rem;color:rgba(240,248,255,0.55);line-height:1.7;margin-bottom:1.4rem;}
+.pkg-meta{display:flex;align-items:center;justify-content:space-between;}
+.pkg-price{font-family:'Playfair Display',serif;}
+.pkg-price .from{font-size:0.68rem;color:var(--muted);display:block;margin-bottom:2px;}
+.pkg-price .amount{font-size:1.5rem;font-weight:700;color:var(--sand);}
+.pkg-price .per{font-size:0.72rem;color:var(--muted);}
+.pkg-btn{
+  padding:9px 20px;border-radius:6px;
+  background:rgba(10,147,150,0.15);
+  border:1px solid rgba(10,147,150,0.35);
+  color:var(--teal);font-size:0.82rem;font-weight:600;
+  text-decoration:none;transition:all 0.2s;
+  cursor:pointer;
+}
+.pkg-btn:hover{background:rgba(10,147,150,0.3);border-color:var(--teal);color:var(--aqua);}
+
+.pkg-features{
+  display:flex;gap:0.6rem;flex-wrap:wrap;
+  margin-bottom:1.2rem;
+}
+.pkg-feat{
+  font-size:0.68rem;color:rgba(240,248,255,0.5);
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  padding:3px 10px;border-radius:20px;
+}
+
+/* ── WHY US ──────────────────────────────────────── */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(72,202,228,0.06);}
+.why-card{
+  background:var(--ocean);padding:2.5rem 2rem;
+  transition:background 0.3s;position:relative;overflow:hidden;
+}
+.why-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--teal),var(--aqua));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.4s;
+}
+.why-card:hover{background:rgba(10,34,53,0.8);}
+.why-card:hover::after{transform:scaleX(1);}
+.why-icon{
+  width:52px;height:52px;border-radius:12px;margin-bottom:1.4rem;
+  background:rgba(10,147,150,0.1);border:1px solid rgba(10,147,150,0.2);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+}
+.why-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:0.7rem;}
+.why-text{font-size:0.87rem;color:var(--muted);line-height:1.75;}
+
+/* ── DESTINATIONS ────────────────────────────────── */
+.dest-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:1rem;}
+.dest-card{
+  border-radius:12px;overflow:hidden;position:relative;
+  background:var(--navy);
+  cursor:pointer;
+  transition:transform 0.4s,box-shadow 0.4s;
+}
+.dest-card:hover{transform:scale(1.02);box-shadow:0 20px 50px rgba(5,15,26,0.7);}
+.dest-card.large{grid-row:span 2;min-height:420px;}
+.dest-card.small{min-height:200px;}
+.dest-card img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;transition:transform 0.6s ease;
+}
+.dest-card:hover img{transform:scale(1.06);}
+.dest-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to top, rgba(5,15,26,0.92) 0%, rgba(5,15,26,0.15) 55%, transparent 100%);
+}
+.dest-info{position:absolute;bottom:0;left:0;right:0;padding:1.6rem 1.4rem;z-index:2;}
+.dest-region{font-size:0.62rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:5px;}
+.dest-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;line-height:1.2;}
+.dest-card.large .dest-name{font-size:2rem;}
+.dest-tag{
+  display:inline-block;margin-top:8px;
+  font-size:0.68rem;color:rgba(240,248,255,0.6);
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);
+  padding:3px 10px;border-radius:20px;
+}
+
+/* ── PHOTO GALLERY ───────────────────────────────── */
+#gallery{background:rgba(4,12,20,0.8);}
+.gallery-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(2,220px);
+  gap:10px;
+}
+.gal-item{
+  border-radius:10px;overflow:hidden;position:relative;
+  cursor:pointer;
+}
+.gal-item:first-child{grid-column:span 2;grid-row:span 2;}
+.gal-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.5s ease;
+  display:block;
+}
+.gal-item:hover img{transform:scale(1.07);}
+.gal-item::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(5,15,26,0.7) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.3s;
+}
+.gal-item:hover::after{opacity:1;}
+.gal-overlay{
+  position:absolute;inset:0;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.3s;background:rgba(5,15,26,0.4);
+}
+.gal-item:hover .gal-overlay{opacity:1;}
+.gal-zoom{
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(72,202,228,0.2);
+  border:2px solid rgba(72,202,228,0.6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;
+  transform:scale(0.7);transition:transform 0.3s;
+}
+.gal-item:hover .gal-zoom{transform:scale(1);}
+
+/* ── VIDEO SECTION ───────────────────────────────── */
+#videos{background:rgba(7,24,40,0.6);}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.video-card{
+  border-radius:14px;overflow:hidden;
+  border:1px solid rgba(72,202,228,0.1);
+  transition:all 0.3s;
+}
+.video-card:hover{border-color:rgba(72,202,228,0.3);transform:translateY(-4px);box-shadow:0 20px 50px rgba(5,15,26,0.6);}
+.video-thumb{
+  position:relative;height:240px;
+  background:var(--navy);overflow:hidden;cursor:pointer;
+}
+.video-thumb img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.5s;
+}
+.video-card:hover .video-thumb img{transform:scale(1.05);}
+.video-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(5,15,26,0.45);
+}
+.play-btn{
+  position:absolute;top:50%;left:50%;z-index:2;
+  transform:translate(-50%,-50%);
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(72,202,228,0.2);
+  border:2px solid rgba(72,202,228,0.7);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;
+  transition:all 0.3s;
+  backdrop-filter:blur(4px);
+}
+.video-card:hover .play-btn{
+  background:rgba(10,147,150,0.5);
+  border-color:var(--aqua);
+  transform:translate(-50%,-50%) scale(1.1);
+  box-shadow:0 0 30px rgba(72,202,228,0.4);
+}
+.video-info{padding:1.4rem 1.6rem;background:rgba(10,34,53,0.6);}
+.video-label{font-size:0.65rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:6px;}
+.video-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:0.4rem;}
+.video-sub{font-size:0.82rem;color:var(--muted);}
+
+/* VIDEO MODAL */
+.video-modal{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(0,0,0,0.92);backdrop-filter:blur(16px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;padding:1rem;
+}
+.video-modal.open{opacity:1;pointer-events:all;}
+.video-modal-inner{
+  width:100%;max-width:900px;
+  transform:scale(0.9);transition:transform 0.35s cubic-bezier(0.22,1,0.36,1);
+}
+.video-modal.open .video-modal-inner{transform:scale(1);}
+.video-modal-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);
+  color:white;font-size:1.2rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+}
+.video-modal-close:hover{background:rgba(220,50,50,0.5);}
+.video-wrapper{
+  position:relative;padding-bottom:56.25%;height:0;
+  border-radius:12px;overflow:hidden;
+}
+.video-wrapper iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:0;
+}
+
+/* ── TESTIMONIALS ────────────────────────────────── */
+#testimonials{background:rgba(7,24,40,0.5);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.testi-card{
+  background:rgba(10,34,53,0.6);
+  border:1px solid rgba(72,202,228,0.08);
+  border-radius:12px;padding:2rem;
+  transition:all 0.3s;
+}
+.testi-card:hover{border-color:rgba(72,202,228,0.2);transform:translateY(-4px);}
+.testi-stars{color:var(--sand);font-size:0.85rem;margin-bottom:1rem;letter-spacing:2px;}
+.testi-text{font-size:0.9rem;color:rgba(240,248,255,0.65);line-height:1.8;margin-bottom:1.4rem;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--aqua));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;font-weight:700;color:var(--ocean);flex-shrink:0;
+  font-family:'Playfair Display',serif;
+}
+.testi-name{font-weight:600;font-size:0.9rem;}
+.testi-loc{font-size:0.72rem;color:var(--muted);}
+
+/* ── CONTACT / BOOKING ───────────────────────────── */
+.contact-wrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;
+}
+.contact-info h2{
+  font-family:'Playfair Display',serif;
+  font-size:2.5rem;font-weight:900;letter-spacing:-1px;margin-bottom:1rem;
+}
+.contact-info p{font-size:1rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;}
+.contact-links{display:flex;flex-direction:column;gap:1rem;}
+.c-link{
+  display:flex;align-items:center;gap:14px;
+  text-decoration:none;color:var(--white);
+  padding:1rem 1.4rem;border-radius:10px;
+  background:rgba(10,34,53,0.6);
+  border:1px solid rgba(72,202,228,0.1);
+  transition:all 0.3s;
+}
+.c-link:hover{border-color:rgba(72,202,228,0.35);background:rgba(10,34,53,0.9);transform:translateX(6px);}
+.c-icon{font-size:1.4rem;width:42px;text-align:center;}
+.c-label{font-size:0.68rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+.c-val{font-size:0.95rem;font-weight:600;}
+
+/* BOOKING FORM */
+.book-form{
+  background:rgba(10,34,53,0.6);
+  border:1px solid rgba(72,202,228,0.12);
+  border-radius:14px;padding:2.5rem;
+}
+.book-form h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:700;margin-bottom:0.4rem;
+}
+.book-form p{font-size:0.85rem;color:var(--muted);margin-bottom:2rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-group{margin-bottom:1rem;}
+.form-label{font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:block;}
+.form-input,.form-select,.form-textarea{
+  width:100%;background:rgba(5,15,26,0.7);
+  border:1px solid rgba(72,202,228,0.15);
+  border-radius:8px;padding:12px 14px;
+  color:var(--white);font-family:'Outfit',sans-serif;font-size:0.9rem;
+  outline:none;transition:border-color 0.2s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(72,202,228,0.5);}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(240,248,255,0.25);}
+.form-select{appearance:none;cursor:pointer;}
+.form-textarea{resize:vertical;min-height:100px;}
+.form-btn{
+  width:100%;padding:14px;border-radius:8px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--teal),var(--aqua));
+  color:var(--ocean);font-family:'Outfit',sans-serif;font-weight:700;
+  font-size:0.95rem;letter-spacing:0.5px;
+  transition:all 0.3s;margin-top:0.5rem;
+}
+.form-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(10,147,150,0.4);}
+
+/* ── CTA BAND ────────────────────────────────────── */
+.cta-band{
+  background:linear-gradient(135deg,rgba(10,147,150,0.2),rgba(72,202,228,0.05));
+  border-top:1px solid rgba(72,202,228,0.1);
+  border-bottom:1px solid rgba(72,202,228,0.1);
+  padding:6rem 4rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-band::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(10,147,150,0.1) 0%,transparent 70%);
+}
+.cta-inner{position:relative;max-width:620px;margin:0 auto;}
+.cta-band h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,4vw,3.5rem);
+  font-weight:900;letter-spacing:-1px;
+  line-height:1.1;margin-bottom:1rem;
+}
+.cta-band h2 em{color:var(--aqua);font-style:normal;}
+.cta-band p{font-size:1rem;color:var(--muted);line-height:1.8;margin-bottom:2.5rem;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+/* ── FOOTER ──────────────────────────────────────── */
+footer{
+  background:#020c14;
+  border-top:1px solid rgba(72,202,228,0.07);
+  padding:4rem 4rem 2rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;
+  padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.05);
+  margin-bottom:2rem;
+}
+.f-brand .f-logo{
+  font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;margin-bottom:0.8rem;
+}
+.f-brand .f-logo em{color:var(--aqua);font-style:normal;}
+.f-brand p{font-size:0.87rem;color:rgba(240,248,255,0.38);line-height:1.75;max-width:280px;}
+.f-social{display:flex;gap:10px;margin-top:1.4rem;}
+.f-soc-btn{
+  width:38px;height:38px;border-radius:8px;
+  background:rgba(10,34,53,0.8);border:1px solid rgba(72,202,228,0.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;text-decoration:none;
+  transition:all 0.2s;
+}
+.f-soc-btn:hover{border-color:rgba(72,202,228,0.4);background:rgba(10,147,150,0.2);}
+.f-col h4{font-size:0.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:1.2rem;}
+.f-col ul{list-style:none;}
+.f-col ul li{margin-bottom:0.7rem;}
+.f-col ul li a{font-size:0.87rem;color:rgba(240,248,255,0.4);text-decoration:none;transition:color 0.2s;}
+.f-col ul li a:hover{color:var(--aqua);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.f-copy{font-size:0.78rem;color:rgba(240,248,255,0.22);}
+.f-fb{
+  font-size:0.78rem;color:rgba(72,202,228,0.4);text-decoration:none;
+  display:flex;align-items:center;gap:6px;transition:color 0.2s;
+}
+.f-fb:hover{color:var(--aqua);}
+
+/* ── REVEAL ──────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:0.1s;}
+.reveal-d2{transition-delay:0.2s;}
+.reveal-d3{transition-delay:0.3s;}
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media(max-width:1024px){
+  .pkg-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .dest-grid{grid-template-columns:1fr 1fr;}
+  .dest-card.large{grid-column:span 2;min-height:280px;}
+  .testi-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-wrap{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,180px);}
+  .gallery-grid .gal-item:first-child{grid-column:span 2;}
+  .video-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  nav{padding:0 1.5rem;}
+  .nav-links{display:none;}
+  .hero{padding:0 1.5rem;}
+  .hero-stats{flex-wrap:wrap;gap:1rem;bottom:2rem;left:1.5rem;right:1.5rem;}
+  .hero-dots{left:1.5rem;}
+  .section{padding:5rem 1.5rem;}
+  .pkg-grid,.why-grid,.testi-grid{grid-template-columns:1fr;}
+  .dest-grid{grid-template-columns:1fr;}
+  .dest-card.large{grid-column:span 1;}
+  .cta-band,.footer{padding-left:1.5rem;padding-right:1.5rem;}
+  .footer-top{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .scroll-hint{display:none;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gallery-grid .gal-item:first-child{grid-column:span 2;height:220px;}
+  .gallery-grid .gal-item{height:160px;}
+}
+</style>
+</head>
+<body>
+
+<!-- WAVE BG -->
+<div class="wave-bg">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,40 C360,100 720,0 1080,60 C1260,80 1380,20 1440,40 L1440,120 L0,120 Z" fill="rgba(10,147,150,0.4)"/></svg>
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C240,20 480,100 720,50 C960,0 1200,80 1440,60 L1440,120 L0,120 Z" fill="rgba(72,202,228,0.3)"/></svg>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-brand"><span class="brand-dot"></span>CoxBazar<em style="color:var(--aqua)">02</em></a>
+  <ul class="nav-links">
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="nav-book">📘 Facebook Page</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <!-- PHOTO SLIDESHOW -->
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1600&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=85')"></div>
+    <div class="hero-slide-overlay"></div>
+  </div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag"><span class="tag-line"></span>কক্সবাজারের সেরা ট্যুর অপারেটর</div>
+    <h1>
+      Explore<br>
+      <span class="line2">Cox's Bazar</span><br>
+      <span class="line3">Like Never Before</span>
+    </h1>
+    <p class="hero-sub">বিশ্বের দীর্ঘতম সমুদ্র সৈকত থেকে সেন্ট মার্টিন প্রবাল দ্বীপ — আমরা আপনার প্রতিটি স্বপ্নের সফরকে বাস্তবে রূপ দিই।</p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn btn-primary">🏖️ View Packages</a>
+      <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="btn btn-ghost">📘 Follow Us</a>
+    </div>
+  </div>
+
+  <div class="hero-dots" id="heroDots">
+    <div class="hero-dot active" onclick="goSlide(0)"></div>
+    <div class="hero-dot" onclick="goSlide(1)"></div>
+    <div class="hero-dot" onclick="goSlide(2)"></div>
+    <div class="hero-dot" onclick="goSlide(3)"></div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item reveal"><div class="stat-val">5000+</div><div class="stat-lbl">Happy Travelers</div></div>
+    <div class="stat-item reveal reveal-d1"><div class="stat-val">120km</div><div class="stat-lbl">World's Longest Beach</div></div>
+    <div class="stat-item reveal reveal-d2"><div class="stat-val">10+</div><div class="stat-lbl">Years Experience</div></div>
+    <div class="stat-item reveal reveal-d3"><div class="stat-val">24/7</div><div class="stat-lbl">Customer Support</div></div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</div>
+
+<!-- PACKAGES -->
+<div id="packages" style="background:rgba(7,24,40,0.7);padding:0 0 1px;">
+<div class="section">
+  <div class="sec-eyebrow reveal">Our Tour Packages</div>
+  <h2 class="sec-title reveal">Handcrafted <em>Journeys</em><br>for Every Traveler</h2>
+  <p class="sec-sub reveal">বাজেট থেকে লাক্সারি — সব ধরনের ট্যুর প্যাকেজ আমাদের কাছে আছে।</p>
+
+  <div class="pkg-grid">
+
+    <div class="pkg-card reveal">
+      <div class="pkg-img">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Cox's Bazar Beach" loading="lazy">
+        <div class="pkg-badge badge-hot">🔥 Most Popular</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Cox's Bazar</div>
+        <div class="pkg-name">Cox's Bazar Beach Tour</div>
+        <div class="pkg-desc">লাবনী, সুগন্ধা, ইনানী সৈকত, হিমছড়ি ঝরনা ও রামু বৌদ্ধ বিহার সহ কক্সবাজারের সেরা স্থানগুলো ঘুরে দেখুন।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🚌 AC Transport</span>
+          <span class="pkg-feat">🏨 Hotel Stay</span>
+          <span class="pkg-feat">🍽️ Meals</span>
+          <span class="pkg-feat">📸 Guide</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">Starting from</span>
+            <span class="amount">৳ ২,৫০০</span>
+            <span class="per">/ person</span>
+          </div>
+          <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="pkg-btn">Book Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card reveal reveal-d1">
+      <div class="pkg-img">
+        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=80" alt="Saint Martin Island" loading="lazy">
+        <div class="pkg-badge badge-new">✨ New</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Saint Martin's Island</div>
+        <div class="pkg-name">St. Martin's Coral Adventure</div>
+        <div class="pkg-desc">বাংলাদেশের একমাত্র প্রবাল দ্বীপ সেন্ট মার্টিনে রাত্রিযাপন সহ অ্যাডভেঞ্চার ট্যুর। সমুদ্রের নীল জলে স্নোকেলিং করুন।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🚢 Ferry Ticket</span>
+          <span class="pkg-feat">🏕️ Resort</span>
+          <span class="pkg-feat">🤿 Snorkeling</span>
+          <span class="pkg-feat">🌅 Sunrise</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">Starting from</span>
+            <span class="amount">৳ ৪,৫০০</span>
+            <span class="per">/ person</span>
+          </div>
+          <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="pkg-btn">Book Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card reveal reveal-d2">
+      <div class="pkg-img">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="Bandarban Hills" loading="lazy">
+        <div class="pkg-badge badge-popular">⭐ Best Value</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Cox's Bazar + Bandarban</div>
+        <div class="pkg-name">Beach & Hills Combo</div>
+        <div class="pkg-desc">সমুদ্র সৈকতের পর পাহাড়ের কোলে — কক্সবাজার ও বান্দরবানের সেরা অভিজ্ঞতা এক প্যাকেজে।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🚌 Transport</span>
+          <span class="pkg-feat">🏨 2 Hotels</span>
+          <span class="pkg-feat">🍽️ All Meals</span>
+          <span class="pkg-feat">🏕️ Camping</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">Starting from</span>
+            <span class="amount">৳ ৬,৫০০</span>
+            <span class="per">/ person</span>
+          </div>
+          <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="pkg-btn">Book Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card reveal">
+      <div class="pkg-img">
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80" alt="Sunset Beach" loading="lazy">
+        <div class="pkg-badge badge-hot">💕 Honeymoon</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Romantic Getaway</div>
+        <div class="pkg-name">Honeymoon Special</div>
+        <div class="pkg-desc">নবদম্পতিদের জন্য বিশেষ প্যাকেজ — প্রাইভেট বিচ অ্যাক্সেস, ক্যান্ডেলাইট ডিনার ও লাক্সারি রিসোর্টে থাকার ব্যবস্থা।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🌹 Decoration</span>
+          <span class="pkg-feat">🏨 Luxury Hotel</span>
+          <span class="pkg-feat">🍾 Dinner</span>
+          <span class="pkg-feat">📸 Photography</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">Starting from</span>
+            <span class="amount">৳ ৮,০০০</span>
+            <span class="per">/ couple</span>
+          </div>
+          <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="pkg-btn">Book Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card reveal reveal-d1">
+      <div class="pkg-img">
+        <img src="https://images.unsplash.com/photo-1437719417032-8595fd9e9dc6?w=600&q=80" alt="Family Beach" loading="lazy">
+        <div class="pkg-badge badge-new">👨‍👩‍👧‍👦 Family</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Family Package</div>
+        <div class="pkg-name">Family Fun Tour</div>
+        <div class="pkg-desc">পুরো পরিবারের জন্য মজাদার ট্যুর। সি পার্ল ওয়াটার পার্ক, রেডিয়েন্ট ফিশ ওয়ার্ল্ড ও বিচ রাইডসহ সব কিছু।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">🎡 Water Park</span>
+          <span class="pkg-feat">🐠 Aquarium</span>
+          <span class="pkg-feat">🏄 Beach Ride</span>
+          <span class="pkg-feat">👶 Kid-Friendly</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">Starting from</span>
+            <span class="amount">৳ ৩,৫০০</span>
+            <span class="per">/ person</span>
+          </div>
+          <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="pkg-btn">Book Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pkg-card reveal reveal-d2">
+      <div class="pkg-img">
+        <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?w=600&q=80" alt="Maldives" loading="lazy">
+        <div class="pkg-badge badge-popular">🏆 Premium</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">International Tour</div>
+        <div class="pkg-name">Thailand & Maldives</div>
+        <div class="pkg-desc">বিদেশে ভ্রমণ করতে চান? থাইল্যান্ড ও মালদ্বীপে আমাদের প্রিমিয়াম প্যাকেজে ভিসা প্রসেসিং থেকে হোটেল সব কিছু আমরা করি।</div>
+        <div class="pkg-features">
+          <span class="pkg-feat">✈️ Air Ticket</span>
+          <span class="pkg-feat">🛂 Visa Help</span>
+          <span class="pkg-feat">🏨 Resort</span>
+          <span class="pkg-feat">🗺️ Full Guide</span>
+        </div>
+        <div class="pkg-meta">
+          <div class="pkg-price">
+            <span class="from">Starting from</span>
+            <span class="amount">৳ ৩৫,০০০</span>
+            <span class="per">/ person</span>
+          </div>
+          <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="pkg-btn">Enquire →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<div id="about" style="padding:0 0 1px;">
+<div class="section sep">
+  <div class="sec-eyebrow reveal">Why Choose Us</div>
+  <h2 class="sec-title reveal">আমরা কেন আলাদা?</h2>
+  <p class="sec-sub reveal">হাজার হাজার পর্যটকের বিশ্বাসের কারণ কী — জানুন।</p>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <div class="why-title">১০+ বছরের অভিজ্ঞতা</div>
+      <div class="why-text">কক্সবাজারের ট্যুর ইন্ডাস্ট্রিতে এক দশকেরও বেশি সময় ধরে আমরা পর্যটকদের সেবা দিয়ে আসছি।</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <div class="why-title">সেরা দামে সেরা সেবা</div>
+      <div class="why-text">বাজারের সেরা মূল্যে সর্বোচ্চ মানের ট্যুর সার্ভিস। কোনো লুকানো চার্জ নেই, সব কিছু স্বচ্ছ।</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📞</div>
+      <div class="why-title">২৪/৭ সাপোর্ট</div>
+      <div class="why-text">ট্যুরের আগে, ট্যুরের সময় এবং ট্যুরের পরেও যেকোনো সমস্যায় আমরা আপনার পাশে থাকি।</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <div class="why-title">সম্পূর্ণ নিরাপদ ভ্রমণ</div>
+      <div class="why-text">অভিজ্ঞ গাইড, নির্ভরযোগ্য যানবাহন ও প্রি-বুকড হোটেলের মাধ্যমে আপনার ভ্রমণ সম্পূর্ণ নিরাপদ।</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- DESTINATIONS -->
+<div id="destinations" style="background:rgba(7,24,40,0.5);padding:0 0 1px;">
+<div class="section">
+  <div class="sec-eyebrow reveal">Top Destinations</div>
+  <h2 class="sec-title reveal">আমাদের <em>প্রিয়</em> গন্তব্য</h2>
+  <p class="sec-sub reveal">কক্সবাজার ও এর আশেপাশের সেরা জায়গাগুলো।</p>
+  <div class="dest-grid reveal">
+    <div class="dest-card large">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=85" alt="Cox's Bazar Beach" loading="lazy">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">Cox's Bazar District</div>
+        <div class="dest-name">কক্সবাজার সৈকত</div>
+        <span class="dest-tag">বিশ্বের দীর্ঘতম সমুদ্র সৈকত • ১২০ কিমি</span>
+      </div>
+    </div>
+    <div class="dest-card small">
+      <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=500&q=80" alt="Saint Martin" loading="lazy">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">Teknaf, Cox's Bazar</div>
+        <div class="dest-name">সেন্ট মার্টিন</div>
+        <span class="dest-tag">প্রবাল দ্বীপ</span>
+      </div>
+    </div>
+    <div class="dest-card small">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&q=80" alt="Bandarban Hills" loading="lazy">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">Bandarban</div>
+        <div class="dest-name">নাফাখুম ঝরনা</div>
+        <span class="dest-tag">বান্দরবান পাহাড়</span>
+      </div>
+    </div>
+    <div class="dest-card small">
+      <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=500&q=80" alt="Inani Beach" loading="lazy">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">South Cox's Bazar</div>
+        <div class="dest-name">ইনানী বিচ</div>
+        <span class="dest-tag">কোরাল পাথরের সৈকত</span>
+      </div>
+    </div>
+    <div class="dest-card small">
+      <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500&q=80" alt="Himchari" loading="lazy">
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-region">Ramu, Cox's Bazar</div>
+        <div class="dest-name">হিমছড়ি</div>
+        <span class="dest-tag">ঝরনা ও পাহাড়</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PHOTO GALLERY -->
+<div id="gallery" style="padding:0 0 1px;">
+<div class="section sep">
+  <div class="gallery-intro">
+    <div>
+      <div class="sec-eyebrow reveal">Photo Gallery</div>
+      <h2 class="sec-title reveal" style="margin-bottom:0">কক্সবাজারের <em>সৌন্দর্য</em></h2>
+    </div>
+    <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="btn btn-ghost reveal" style="height:fit-content">📸 আরো ছবি দেখুন →</a>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=85" alt="Cox's Bazar" loading="lazy">
+      <div class="gal-overlay"><div class="gal-zoom">🔍</div></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=500&q=80" alt="Inani Beach" loading="lazy">
+      <div class="gal-overlay"><div class="gal-zoom">🔍</div></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1437719417032-8595fd9e9dc6?w=500&q=80" alt="Beach Sunset" loading="lazy">
+      <div class="gal-overlay"><div class="gal-zoom">🔍</div></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=500&q=80" alt="Island" loading="lazy">
+      <div class="gal-overlay"><div class="gal-zoom">🔍</div></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&q=80" alt="Mountains" loading="lazy">
+      <div class="gal-overlay"><div class="gal-zoom">🔍</div></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500&q=80" alt="Nature" loading="lazy">
+      <div class="gal-overlay"><div class="gal-zoom">🔍</div></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?w=500&q=80" alt="Ocean" loading="lazy">
+      <div class="gal-overlay"><div class="gal-zoom">🔍</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- VIDEO SECTION -->
+<div id="videos" style="padding:0 0 1px;">
+<div class="section sep">
+  <div class="sec-eyebrow reveal">Watch & Explore</div>
+  <h2 class="sec-title reveal">ভিডিওতে দেখুন <em>কক্সবাজার</em></h2>
+  <p class="sec-sub reveal">যাওয়ার আগেই অনুভব করুন — কক্সবাজারের সেরা ভিডিও গাইড।</p>
+  <div class="video-grid">
+    <div class="video-card reveal">
+      <div class="video-thumb" onclick="openVideo('9Deg7VqpCCE')">
+        <img src="https://img.youtube.com/vi/9Deg7VqpCCE/maxresdefault.jpg" alt="Cox's Bazar Video" loading="lazy" onerror="this.src='https://img.youtube.com/vi/9Deg7VqpCCE/hqdefault.jpg'">
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="video-info">
+        <div class="video-label">Travel Guide</div>
+        <div class="video-title">Cox's Bazar — The Complete Travel Guide</div>
+        <div class="video-sub">সমুদ্র সৈকত থেকে পাহাড় — সব কিছু এক ভিডিওতে</div>
+      </div>
+    </div>
+    <div class="video-card reveal reveal-d1">
+      <div class="video-thumb" onclick="openVideo('Lpa0MV3XTEA')">
+        <img src="https://img.youtube.com/vi/Lpa0MV3XTEA/maxresdefault.jpg" alt="Saint Martin Video" loading="lazy" onerror="this.src='https://img.youtube.com/vi/Lpa0MV3XTEA/hqdefault.jpg'">
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="video-info">
+        <div class="video-label">Destination Spotlight</div>
+        <div class="video-title">Saint Martin's Island — Bangladesh's Only Coral Island</div>
+        <div class="video-sub">প্রবাল দ্বীপের অসাধারণ সৌন্দর্য ও অ্যাডভেঞ্চার</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal" id="videoModal" onclick="if(event.target===this)closeVideo()">
+  <button class="video-modal-close" onclick="closeVideo()">✕</button>
+  <div class="video-modal-inner">
+    <div class="video-wrapper">
+      <iframe id="videoFrame" src="" allowfullscreen allow="autoplay"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS SECTION -->
+<div id="testimonials" style="background:rgba(7,24,40,0.5);padding:0 0 1px;">
+<div class="section">
+
+  <!-- Header row with FB review button -->
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem;">
+    <div>
+      <div class="sec-eyebrow reveal">Customer Reviews</div>
+      <h2 class="sec-title reveal" style="margin-bottom:0.5rem;">পর্যটকদের <em>অভিজ্ঞতা</em></h2>
+      <p style="font-size:0.92rem;color:var(--muted);" class="reveal">সত্যিকারের পর্যটকদের সত্যিকারের মতামত</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.7rem;align-items:flex-end;" class="reveal">
+      <a href="https://www.facebook.com/CoxBazar02/reviews" target="_blank"
+        style="display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:8px;
+               background:linear-gradient(135deg,#1877f2,#0a6cf0);color:white;text-decoration:none;
+               font-weight:700;font-size:0.88rem;transition:all 0.3s;box-shadow:0 4px 16px rgba(24,119,242,0.35);"
+        onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(24,119,242,0.5)'"
+        onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(24,119,242,0.35)'">
+        <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>
+        Facebook-এ Review দিন
+      </a>
+      <span style="font-size:0.68rem;color:rgba(144,224,239,0.3);text-align:right;">Review দিলে সবাই দেখতে পাবে</span>
+    </div>
+  </div>
+
+  <!-- Rating summary bar -->
+  <div id="ratingSummary" style="
+    background:rgba(10,34,53,0.6);border:1px solid rgba(72,202,228,0.12);
+    border-radius:14px;padding:1.8rem 2rem;margin-bottom:2.5rem;
+    display:flex;align-items:center;gap:3rem;flex-wrap:wrap;
+  " class="reveal">
+    <div style="text-align:center;">
+      <div id="avgScore" style="font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;color:var(--sand);line-height:1;">5.0</div>
+      <div id="avgStars" style="color:var(--sand);font-size:1.3rem;letter-spacing:3px;margin:4px 0;">★★★★★</div>
+      <div id="totalCount" style="font-size:0.78rem;color:var(--muted);">৩টি রিভিউ</div>
+    </div>
+    <div style="flex:1;min-width:200px;" id="ratingBars">
+      <!-- filled by JS -->
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.6rem;align-items:center;">
+      <div style="font-size:0.78rem;color:var(--muted);text-align:center;margin-bottom:4px;">আপনার অভিজ্ঞতা শেয়ার করুন</div>
+      <button onclick="document.getElementById('reviewFormWrap').scrollIntoView({behavior:'smooth'})"
+        style="padding:10px 22px;border-radius:7px;border:1.5px solid rgba(72,202,228,0.4);
+               background:rgba(72,202,228,0.08);color:var(--aqua);cursor:pointer;
+               font-family:'Outfit',sans-serif;font-weight:600;font-size:0.85rem;transition:all 0.2s;">
+        ✍️ Review লিখুন
+      </button>
+    </div>
+  </div>
+
+  <!-- Reviews grid -->
+  <div id="reviewsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2.5rem;">
+    <!-- Seeded reviews + user reviews rendered by JS -->
+  </div>
+
+  <!-- Load more -->
+  <div style="text-align:center;margin-bottom:3rem;" id="loadMoreWrap">
+    <button id="loadMoreBtn" onclick="loadMoreReviews()"
+      style="display:none;padding:12px 32px;border-radius:8px;border:1.5px solid rgba(72,202,228,0.3);
+             background:transparent;color:var(--aqua);cursor:pointer;
+             font-family:'Outfit',sans-serif;font-weight:600;font-size:0.9rem;transition:all 0.2s;">
+      আরো রিভিউ দেখুন
+    </button>
+  </div>
+
+  <!-- Write a review form -->
+  <div id="reviewFormWrap" style="
+    background:rgba(10,34,53,0.6);
+    border:1px solid rgba(72,202,228,0.15);
+    border-radius:16px;padding:2.5rem;
+    position:relative;overflow:hidden;
+  " class="reveal">
+    <!-- Glow accent -->
+    <div style="position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;
+                background:radial-gradient(circle,rgba(72,202,228,0.08),transparent);pointer-events:none;"></div>
+
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:0.4rem;">
+      <div style="width:42px;height:42px;border-radius:10px;background:rgba(72,202,228,0.1);
+                  border:1px solid rgba(72,202,228,0.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;">✍️</div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;">আপনার Review লিখুন</h3>
+        <p style="font-size:0.82rem;color:var(--muted);">আপনার অভিজ্ঞতা অন্যদের সাহায্য করবে</p>
+      </div>
+    </div>
+
+    <div style="height:1px;background:rgba(72,202,228,0.1);margin:1.5rem 0;"></div>
+
+    <!-- Star rating picker -->
+    <div style="margin-bottom:1.4rem;">
+      <div style="font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;">রেটিং দিন</div>
+      <div id="starPicker" style="display:flex;gap:8px;cursor:pointer;">
+        <span class="star-pick" data-v="1" style="font-size:2.2rem;opacity:0.3;transition:all 0.15s;">★</span>
+        <span class="star-pick" data-v="2" style="font-size:2.2rem;opacity:0.3;transition:all 0.15s;">★</span>
+        <span class="star-pick" data-v="3" style="font-size:2.2rem;opacity:0.3;transition:all 0.15s;">★</span>
+        <span class="star-pick" data-v="4" style="font-size:2.2rem;opacity:0.3;transition:all 0.15s;">★</span>
+        <span class="star-pick" data-v="5" style="font-size:2.2rem;opacity:0.3;transition:all 0.15s;">★</span>
+      </div>
+      <div id="starLabel" style="font-size:0.8rem;color:var(--muted);margin-top:6px;height:1.2em;"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+      <div>
+        <label style="font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:block;">আপনার নাম *</label>
+        <input id="revName" type="text" placeholder="যেমন: রাহেলা বেগম"
+          style="width:100%;background:rgba(5,15,26,0.7);border:1px solid rgba(72,202,228,0.15);
+                 border-radius:8px;padding:11px 14px;color:var(--white);
+                 font-family:'Outfit',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;"
+          onfocus="this.style.borderColor='rgba(72,202,228,0.5)'"
+          onblur="this.style.borderColor='rgba(72,202,228,0.15)'">
+      </div>
+      <div>
+        <label style="font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:block;">শহর / জেলা</label>
+        <input id="revCity" type="text" placeholder="যেমন: ঢাকা"
+          style="width:100%;background:rgba(5,15,26,0.7);border:1px solid rgba(72,202,228,0.15);
+                 border-radius:8px;padding:11px 14px;color:var(--white);
+                 font-family:'Outfit',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;"
+          onfocus="this.style.borderColor='rgba(72,202,228,0.5)'"
+          onblur="this.style.borderColor='rgba(72,202,228,0.15)'">
+      </div>
+    </div>
+    <div style="margin-bottom:1rem;">
+      <label style="font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:block;">কোন ট্যুর করেছিলেন?</label>
+      <select id="revTour"
+        style="width:100%;background:rgba(5,15,26,0.7);border:1px solid rgba(72,202,202,0.15);
+               border-radius:8px;padding:11px 14px;color:var(--white);
+               font-family:'Outfit',sans-serif;font-size:0.9rem;outline:none;appearance:none;">
+        <option value="">-- ট্যুর বেছে নিন (optional) --</option>
+        <option>Cox's Bazar Beach Tour</option>
+        <option>St. Martin's Coral Adventure</option>
+        <option>Beach & Hills Combo</option>
+        <option>Honeymoon Special</option>
+        <option>Family Fun Tour</option>
+        <option>Thailand & Maldives</option>
+        <option>অন্য ট্যুর</option>
+      </select>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+      <label style="font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:block;">আপনার অভিজ্ঞতা *</label>
+      <textarea id="revText" placeholder="ট্যুর কেমন ছিল? অন্যদের জানান..." rows="4"
+        style="width:100%;background:rgba(5,15,26,0.7);border:1px solid rgba(72,202,228,0.15);
+               border-radius:8px;padding:11px 14px;color:var(--white);
+               font-family:'Outfit',sans-serif;font-size:0.9rem;outline:none;resize:vertical;
+               transition:border-color 0.2s;"
+        onfocus="this.style.borderColor='rgba(72,202,228,0.5)'"
+        onblur="this.style.borderColor='rgba(72,202,228,0.15)'"></textarea>
+    </div>
+
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+      <button onclick="submitReview()"
+        style="padding:13px 32px;border-radius:8px;border:none;cursor:pointer;
+               background:linear-gradient(135deg,var(--teal),var(--aqua));
+               color:var(--ocean);font-family:'Outfit',sans-serif;font-weight:700;
+               font-size:0.95rem;transition:all 0.3s;"
+        onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 30px rgba(10,147,150,0.4)'"
+        onmouseout="this.style.transform='';this.style.boxShadow=''">
+        🚀 Review প্রকাশ করুন
+      </button>
+      <a href="https://www.facebook.com/CoxBazar02/reviews" target="_blank"
+        style="padding:13px 22px;border-radius:8px;border:1.5px solid rgba(24,119,242,0.4);
+               background:rgba(24,119,242,0.1);color:#6ba3f5;text-decoration:none;
+               font-weight:600;font-size:0.88rem;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;"
+        onmouseover="this.style.borderColor='rgba(24,119,242,0.7)'"
+        onmouseout="this.style.borderColor='rgba(24,119,242,0.4)'">
+        <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>
+        Facebook-এ Review দিন
+      </a>
+    </div>
+    <div id="revMsg" style="margin-top:1rem;font-size:0.88rem;min-height:1.4em;"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- CONTACT & BOOKING -->
+<div id="contact" style="padding:0 0 1px;">
+<div class="section sep">
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <div class="sec-eyebrow" style="margin-bottom:1rem;">Contact Us</div>
+      <h2>আজই বুক করুন,<br><em style="color:var(--aqua)">স্বপ্নের সফর</em> শুরু হোক</h2>
+      <p>যেকোনো প্রশ্ন বা বুকিংয়ের জন্য আমাদের সাথে যোগাযোগ করুন। আমরা সর্বদা প্রস্তুত।</p>
+      <div class="contact-links">
+        <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="c-link">
+          <span class="c-icon">📘</span>
+          <div><div class="c-label">Facebook Page</div><div class="c-val">facebook.com/CoxBazar02</div></div>
+        </a>
+        <a href="tel:+8801700000000" class="c-link">
+          <span class="c-icon">📞</span>
+          <div><div class="c-label">Phone / WhatsApp</div><div class="c-val">+880 1700-000000</div></div>
+        </a>
+        <a href="/cdn-cgi/l/email-protection#dab3b4bcb59ab9b5a2b8bba0bba8eae8f4b9b5b7" class="c-link">
+          <span class="c-icon">✉️</span>
+          <div><div class="c-label">Email</div><div class="c-val"><span class="__cf_email__" data-cfemail="6f060109002f0c00170d0e150e1d5f5d410c0002">[email&#160;protected]</span></div></div>
+        </a>
+        <div class="c-link" style="cursor:default;">
+          <span class="c-icon">📍</span>
+          <div><div class="c-label">Location</div><div class="c-val">কলাতলী রোড, কক্সবাজার, বাংলাদেশ</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="book-form reveal reveal-d1">
+      <h3>Quick Booking</h3>
+      <p>আপনার পছন্দের প্যাকেজ বুক করতে ফর্মটি পূরণ করুন।</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">আপনার নাম</label>
+          <input type="text" class="form-input" placeholder="Full Name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ফোন নম্বর</label>
+          <input type="tel" class="form-input" placeholder="01X-XXXXXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">প্যাকেজ বেছে নিন</label>
+        <select class="form-select">
+          <option value="">-- Select Package --</option>
+          <option>Cox's Bazar Beach Tour</option>
+          <option>St. Martin's Coral Adventure</option>
+          <option>Beach & Hills Combo</option>
+          <option>Honeymoon Special</option>
+          <option>Family Fun Tour</option>
+          <option>Thailand & Maldives</option>
+          <option>Custom Package</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">ভ্রমণের তারিখ</label>
+          <input type="date" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">মোট যাত্রী</label>
+          <input type="number" class="form-input" placeholder="2" min="1">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">বিশেষ চাহিদা</label>
+        <textarea class="form-textarea" placeholder="কোনো বিশেষ চাহিদা বা প্রশ্ন থাকলে লিখুন..."></textarea>
+      </div>
+      <button class="form-btn" onclick="submitForm(this)">🚀 Submit Booking Request</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-inner">
+    <div class="sec-eyebrow" style="justify-content:center;margin-bottom:1rem;">Follow & Stay Updated</div>
+    <h2>আমাদের Facebook Page<br><em>Follow করুন</em></h2>
+    <p>নতুন ট্যুর প্যাকেজ, ছাড় ও ভ্রমণ টিপসের জন্য আমাদের Facebook Page-এ লাইক দিন।</p>
+    <div class="cta-btns">
+      <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="btn btn-primary">
+        📘 facebook.com/CoxBazar02
+      </a>
+      <a href="#packages" class="btn btn-ghost">View All Packages</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <div class="f-logo">CoxBazar<em>02</em></div>
+      <p>কক্সবাজারের বিশ্বস্ত ট্যুর অপারেটর। বিশ্বের দীর্ঘতম সমুদ্র সৈকত থেকে সেন্ট মার্টিন প্রবাল দ্বীপ — আমরা আপনার প্রতিটি সফরকে অবিস্মরণীয় করে তুলি।</p>
+      <div class="f-social">
+        <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="f-soc-btn" title="Facebook">📘</a>
+        <a href="#" class="f-soc-btn" title="WhatsApp">💬</a>
+        <a href="#" class="f-soc-btn" title="Instagram">📸</a>
+        <a href="#" class="f-soc-btn" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#packages">Tour Packages</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Popular Tours</h4>
+      <ul>
+        <li><a href="#">Cox's Bazar Beach</a></li>
+        <li><a href="#">Saint Martin's Island</a></li>
+        <li><a href="#">Inani Beach</a></li>
+        <li><a href="#">Himchari Waterfall</a></li>
+        <li><a href="#">Bandarban Hills</a></li>
+        <li><a href="#">Thailand Package</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2025 CoxBazar02. All rights reserved. 🇧🇩</div>
+    <a href="https://www.facebook.com/CoxBazar02" target="_blank" class="f-fb">📘 facebook.com/CoxBazar02</a>
+  </div>
+</footer>
+
+<script>
+// ── NAVBAR
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60);
+});
+
+// ── REVEAL ON SCROLL
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── HERO SLIDESHOW
+const slides = document.querySelectorAll('.hero-slide');
+const dots   = document.querySelectorAll('.hero-dot');
+let cur = 0, slideTimer;
+
+function goSlide(n) {
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = n;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+  clearInterval(slideTimer);
+  slideTimer = setInterval(nextSlide, 5000);
+}
+function nextSlide() { goSlide((cur + 1) % slides.length); }
+slideTimer = setInterval(nextSlide, 5000);
+
+// ── VIDEO MODAL
+function openVideo(id) {
+  const modal = document.getElementById('videoModal');
+  document.getElementById('videoFrame').src =
+    'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  history.pushState({videoModal:true}, '', '#video');
+}
+function closeVideo() {
+  document.getElementById('videoModal').classList.remove('open');
+  document.getElementById('videoFrame').src = '';
+  document.body.style.overflow = '';
+  if(history.state && history.state.videoModal) history.back();
+}
+window.addEventListener('popstate', e => {
+  if(document.getElementById('videoModal').classList.contains('open')) closeVideo();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeVideo();
+});
+
+// ── BOOKING FORM
+function submitForm(btn) {
+  btn.textContent = '✅ Sent! We will contact you soon.';
+  btn.style.background = 'linear-gradient(135deg,#0a9396,#48cae4)';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '🚀 Submit Booking Request';
+    btn.style.background = '';
+    btn.disabled = false;
+  }, 4000);
+}
+
+// ═══════════════════════════════════════════════
+// REVIEW SYSTEM — persistent via window.storage
+// ═══════════════════════════════════════════════
+
+// Seed reviews (always shown)
+const SEED_REVIEWS = [
+  { name:'রাহাত হোসেন', city:'ঢাকা', tour:'St. Martin\'s Coral Adventure', rating:5,
+    text:'অসাধারণ ট্যুর অপারেটর! সেন্ট মার্টিনের ট্যুরটা জীবনের সেরা অভিজ্ঞতা হয়ে গেছে। সব কিছু এত সুন্দরভাবে গোছানো ছিল।', date:'ফেব্রুয়ারি ২০২৫' },
+  { name:'সানজিদা ইসলাম', city:'চট্টগ্রাম', tour:'Honeymoon Special', rating:5,
+    text:'হানিমুন প্যাকেজটা নিয়েছিলাম। পুরোটা ওরাই ম্যানেজ করেছে — হোটেল, খাবার, ট্রান্সপোর্ট সব। এত সুন্দর সার্ভিস আগে পাইনি।', date:'জানুয়ারি ২০২৫' },
+  { name:'কামাল উদ্দিন', city:'সিলেট', tour:'Family Fun Tour', rating:5,
+    text:'পুরো ফ্যামিলি নিয়ে গেছিলাম। বাচ্চারা ওয়াটার পার্কে এত মজা করেছে! সার্ভিস দেখে মনে হলো সম্পূর্ণ worth it।', date:'ডিসেম্বর ২০২৪' },
+];
+
+let allReviews = [...SEED_REVIEWS];
+let visibleCount = 6;
+let selectedStar = 0;
+
+// Star rating label
+const starLabels = {1:'😞 খুব খারাপ',2:'😐 মোটামুটি',3:'🙂 ভালো',4:'😊 অনেক ভালো',5:'🤩 অসাধারণ!'};
+
+// Star picker interaction
+document.querySelectorAll('.star-pick').forEach(s => {
+  s.addEventListener('mouseenter', () => highlightStars(+s.dataset.v));
+  s.addEventListener('mouseleave', () => highlightStars(selectedStar));
+  s.addEventListener('click', () => {
+    selectedStar = +s.dataset.v;
+    highlightStars(selectedStar);
+    document.getElementById('starLabel').textContent = starLabels[selectedStar] || '';
+  });
+});
+function highlightStars(n) {
+  document.querySelectorAll('.star-pick').forEach(s => {
+    const v = +s.dataset.v;
+    s.style.opacity = v <= n ? '1' : '0.25';
+    s.style.color   = v <= n ? '#e9c46a' : '';
+    s.style.transform = v <= n ? 'scale(1.15)' : 'scale(1)';
+  });
+}
+
+// Load user reviews from storage
+async function loadUserReviews() {
+  try {
+    const res = await window.storage.get('cb02-reviews', true);
+    if (res && res.value) {
+      const saved = JSON.parse(res.value);
+      allReviews = [...SEED_REVIEWS, ...saved];
+    }
+  } catch(e) { /* no saved reviews yet */ }
+  renderAll();
+}
+
+// Save user reviews to storage
+async function saveUserReviews(userReviews) {
+  try {
+    await window.storage.set('cb02-reviews', JSON.stringify(userReviews), true);
+  } catch(e) {}
+}
+
+// Render all reviews in grid
+function renderAll() {
+  updateSummary();
+  renderGrid();
+}
+
+function renderGrid() {
+  const grid = document.getElementById('reviewsGrid');
+  const toShow = allReviews.slice(0, visibleCount);
+  grid.innerHTML = toShow.map((r, i) => `
+    <div class="testi-card" style="opacity:0;transform:translateY(20px);transition:all 0.5s ${i * 0.07}s;background:rgba(10,34,53,0.6);border:1px solid rgba(72,202,228,0.1);border-radius:12px;padding:1.6rem;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.8rem;">
+        <div style="color:#e9c46a;font-size:0.9rem;letter-spacing:2px;">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+        ${r.tour ? `<span style="font-size:0.62rem;color:var(--teal);background:rgba(10,147,150,0.12);border:1px solid rgba(10,147,150,0.25);padding:2px 8px;border-radius:20px;">${r.tour}</span>` : ''}
+      </div>
+      <div style="font-size:0.88rem;color:rgba(240,248,255,0.68);line-height:1.8;margin-bottom:1.2rem;font-style:italic;">"${r.text}"</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--aqua));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ocean);font-family:'Playfair Display',serif;flex-shrink:0;">
+            ${r.name.charAt(0)}
+          </div>
+          <div>
+            <div style="font-weight:600;font-size:0.88rem;">${r.name}</div>
+            <div style="font-size:0.7rem;color:var(--muted);">📍 ${r.city || 'বাংলাদেশ'}</div>
+          </div>
+        </div>
+        <div style="font-size:0.65rem;color:rgba(144,224,239,0.3);">${r.date || ''}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Animate in
+  setTimeout(() => {
+    grid.querySelectorAll('.testi-card').forEach(c => {
+      c.style.opacity = '1';
+      c.style.transform = 'translateY(0)';
+    });
+  }, 50);
+
+  // Load more button
+  const btn = document.getElementById('loadMoreBtn');
+  btn.style.display = allReviews.length > visibleCount ? 'inline-block' : 'none';
+}
+
+function loadMoreReviews() {
+  visibleCount += 6;
+  renderGrid();
+}
+
+function updateSummary() {
+  const total = allReviews.length;
+  const avg = allReviews.reduce((s, r) => s + r.rating, 0) / total;
+  document.getElementById('avgScore').textContent = avg.toFixed(1);
+  document.getElementById('totalCount').textContent = `${total}টি রিভিউ`;
+  const fullStars = Math.round(avg);
+  document.getElementById('avgStars').textContent = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
+
+  // Rating bars
+  const bars = document.getElementById('ratingBars');
+  let barsHtml = '';
+  for (let s = 5; s >= 1; s--) {
+    const cnt = allReviews.filter(r => r.rating === s).length;
+    const pct = total > 0 ? (cnt / total * 100).toFixed(0) : 0;
+    barsHtml += `
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <span style="font-size:0.72rem;color:var(--muted);width:12px;text-align:right;">${s}</span>
+        <span style="color:#e9c46a;font-size:0.7rem;">★</span>
+        <div style="flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;">
+          <div style="height:100%;width:${pct}%;background:linear-gradient(to right,var(--teal),var(--aqua));border-radius:4px;transition:width 0.8s ease;"></div>
+        </div>
+        <span style="font-size:0.68rem;color:var(--muted);width:20px;">${cnt}</span>
+      </div>`;
+  }
+  bars.innerHTML = barsHtml;
+}
+
+// Submit new review
+async function submitReview() {
+  const name = document.getElementById('revName').value.trim();
+  const city = document.getElementById('revCity').value.trim();
+  const tour = document.getElementById('revTour').value;
+  const text = document.getElementById('revText').value.trim();
+  const msg  = document.getElementById('revMsg');
+
+  if (!name) { showMsg('❗ নাম লিখুন', 'var(--coral)'); return; }
+  if (!selectedStar) { showMsg('❗ রেটিং দিন (★ এ click করুন)', 'var(--coral)'); return; }
+  if (text.length < 10) { showMsg('❗ একটু বিস্তারিত লিখুন (অন্তত ১০ অক্ষর)', 'var(--coral)'); return; }
+
+  const months = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  const now = new Date();
+  const dateStr = `${months[now.getMonth()]} ${now.getFullYear()}`;
+
+  const newRev = { name, city: city || 'বাংলাদেশ', tour, text, rating: selectedStar, date: dateStr };
+
+  // Save to storage
+  const existing = allReviews.slice(SEED_REVIEWS.length);
+  existing.unshift(newRev);
+  await saveUserReviews(existing);
+
+  allReviews = [...SEED_REVIEWS, ...existing];
+  renderAll();
+  visibleCount = Math.max(visibleCount, SEED_REVIEWS.length + existing.length);
+
+  // Reset form
+  document.getElementById('revName').value = '';
+  document.getElementById('revCity').value = '';
+  document.getElementById('revTour').value = '';
+  document.getElementById('revText').value = '';
+  selectedStar = 0;
+  highlightStars(0);
+  document.getElementById('starLabel').textContent = '';
+
+  showMsg('✅ আপনার Review প্রকাশিত হয়েছে! ধন্যবাদ 🎉', 'var(--sage, #52b788)');
+
+  // Scroll to grid
+  document.getElementById('reviewsGrid').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function showMsg(txt, color) {
+  const el = document.getElementById('revMsg');
+  el.textContent = txt;
+  el.style.color = color;
+  setTimeout(() => el.textContent = '', 5000);
+}
+
+// Init
+loadUserReviews();
+
+</script><script>
+// Navbar scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60);
+});
+
+// Reveal on scroll
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Form submit
+function submitForm(btn) {
+  btn.textContent = '✅ Sent! We will contact you soon.';
+  btn.style.backgro
